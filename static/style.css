@@ -1,0 +1,262 @@
+/* General */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #F5EFE7;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Title */
+h1 {
+    color: #001233;
+    margin-bottom: 30px;
+}
+
+/* Form card */
+.transaction-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+    max-width: 800px;
+    width: 100%;
+}
+
+.transaction-form input,
+.transaction-form select,
+.transaction-form button {
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid #dcdde1;
+    font-size: 16px;
+}
+
+.transaction-form input:focus,
+.transaction-form select:focus {
+    outline: none;
+    border-color: #40739e;
+}
+
+.transaction-form button {
+    background-color: #40739e;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.transaction-form button:hover {
+    background-color: #273c75;
+}
+
+/* Table card */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    max-width: 800px;
+}
+
+th, td {
+    padding: 15px 20px;
+    text-align: left;
+}
+
+th {
+    background-color: #40739e;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+tr:nth-child(even) {
+    background-color: #f1f2f6;
+}
+
+tr:hover {
+    background-color: #dcdde1;
+}
+
+a {
+    color: #e84118;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Totals card */
+.totals {
+    display: flex;
+    gap: 12px;
+    max-width: 800px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.totals .card {
+    background-color: #ffffff;
+    padding: 14px 18px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+    flex: 1;
+    text-align: center;
+}
+
+.totals .label {
+    color: #555;
+    font-size: 13px;
+}
+
+.totals .value {
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 6px;
+}
+
+.balance-negative {
+    color: #e84118;
+}
+
+.balance-positive {
+    color: #009432;
+}
+
+
+/* Auth Pages */
+
+.auth-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #f4f6fa;
+    font-family: "Inter", sans-serif;
+}
+
+.auth-title {
+    font-size: 28px;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.auth-subtitle {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.auth-input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    border: 1px solid #d9d9d9;
+    font-size: 15px;
+    transition: all 0.2s ease;
+}
+
+.auth-input:focus {
+    border-color: #4a73ff;
+    box-shadow: 0 0 0 3px rgba(74,115,255,0.2);
+    outline: none;
+}
+
+.auth-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    background: #4a73ff;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.auth-btn:hover {
+    background: #3859d6;
+}
+
+.auth-switch {
+    margin-top: 15px;
+    color: #555;
+}
+
+.auth-switch a {
+    color: #4a73ff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+
+/* Header */
+
+.app-header {
+    width: 100%;
+    background: #ffffff;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.app-header .logo {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: #2b2b2b;
+}
+
+.app-header .right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+}
+
+.username {
+    font-size: 16px;
+    font-weight: 500;
+    color: #444;
+}
+
+/* Logout button */
+.logout-btn {
+    background: #ff4d4d;
+    padding: 9px 16px;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.logout-btn:hover {
+    background: #d93636;
+}

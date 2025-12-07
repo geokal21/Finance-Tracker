@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>Personal Finance Tracker</title>
+</head>
+<body>
+
+    {% if current_user.is_authenticated %}
+    <header class="app-header">
+        <div class="left">
+            <h1 class="logo">FT</h1>
+        </div>
+
+        <div class="right">
+            <img src="https://api.dicebear.com/7.x/identicon/svg?seed={{ current_user.username }}" alt="profile picture" class="avatar">
+
+            <span class="username">{{ current_user.username }}</span>
+
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </header>
+    {% endif %}
+
+    <h1>Personal Finance Tracker</h1>
+
+    <form action="/add" method="POST" class="transaction-form">
+        <input type="date" name="date" required>
+        <input type="text" name="category" placeholder="category" required>
+        <input type="number" name="amount" step="0.01" placeholder="Amount" required>
+
+        <select name="type">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+        </select>
+
+        <button type="submit">Add</button>
+    </form>
+
+    <div class="totals">
+        <div class="card">
+            <div class="label">Income</div>
+            <div class="value">€{{ '%.2f' | format(total_income)}}</div>
+        </div>
+        <div class="card">
+            <div class="label">Expense</div>
+            <div class="value">€{{ '%.2f' | format(total_expense)}}</div>
+        </div>
+        <div class="card">
+            <div class="label">Balance</div>
+            <div class="value {% if balance < 0 %}balance-negative{% else %}balance-positive{% endif %}">${{ '%.2f' | format(balance) }}</div>
+        </div>
+    </div>
+
+    <div style="width: 350px; margin: 40px auto;">
+    <canvas id="myChart"></canvas>
+
+    <input type="hidden" id="incomeValue" value="{{ total_income }}">
+    <input type="hidden" id="expenseValue" value="{{ total_expense }}">
+    </div>
+
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Type</th>
+            <th>Action</th>
+        </tr>
+
+        {% for t in transactions %}
+        <tr>
+            <td>{{ t.date }}</td>
+            <td>{{ t.category }}</td>
+            <td>{{ t.amount }}</td>
+            <td>{{ t.type }}</td>
+            <td><a href="/delete/{{ t.id }}">Delete</a></td>
+        </tr>
+         {% endfor %}
+    </table>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
