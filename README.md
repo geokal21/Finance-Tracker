@@ -68,7 +68,7 @@ http://127.0.0.1:5000
 * Visualize your finances via the doughnut chart
 
 ## Project Structure
-```csharp
+```
 finance-tracker/
 │
 ├─ app.py                # Flask main app
